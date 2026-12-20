@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+  # A release workflow can run these same checks before it publishes.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  preflight:
+    name: Preflight (GNOME ${{ matrix.gnome }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # The UI tests run in a real GNOME Shell of each version metadata.json
+    # lists. tools/check-matrix.py fails when the two disagree. Pick the
+    # Fedora release that ships each GNOME version.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gnome: 50
+            fedora: 44
+          - gnome: 51
+            fedora: 45
+    container:
+      image: registry.fedoraproject.org/fedora:${{ matrix.fedora }}
+      # Screenshots are PNG-encoded by glycin, which runs its loaders under
+      # bubblewrap; bubblewrap needs namespaces a default container denies.
+      options: --privileged
+    steps:
+      - name: Install GNOME Shell and the check tools
+        run: |
+          dnf install -y --setopt=install_weak_deps=False \
+            gnome-shell mesa-dri-drivers dbus-daemon dbus-tools \
+            python3 python3-pip glib2 gettext zip unzip ShellCheck \
+            procps-ng util-linux findutils git tar \
+            default-fonts-core-sans default-fonts-core-emoji
+          # Pinned: newer releases may change rule ids tools/check-ego.py knows.
+          pip install shexli==0.2.1
+
+      - uses: actions/checkout@v7
+
+      # Fedora's Node can be older than 24, which --test-global-setup needs.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: npm ci
+        run: npm ci --no-audit --no-fund
+
+      - name: tools/preflight.sh
+        run: bash tools/preflight.sh
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: ui-screenshots-gnome-${{ matrix.gnome }}
+          path: tests/ui/output/
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - uses: actions/upload-artifact@v7
+        if: always() && strategy.job-index == 0
+        with:
+          name: shell-extension-zip
+          path: dist/*.shell-extension.zip
+          if-no-files-found: ignore
+          retention-days: 14
