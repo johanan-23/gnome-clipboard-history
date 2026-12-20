@@ -1,0 +1,1 @@
+{"uuid": "tester@test", "name": "GIF tester", "description": "Drives the GIF tab of clipboard-emoji in a headless shell.", "shell-version": ["50", "51"]}

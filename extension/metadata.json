@@ -1,0 +1,11 @@
+{
+  "uuid": "clipboard-emoji@johanan.in",
+  "name": "Clipboard History & Emoji",
+  "description": "A Windows 11 style clipboard history (Super+V) and emoji, GIF, kaomoji and symbol picker (Super+.).\n\nClipboard access: this extension reads the clipboard every time it changes and keeps a history of text and images on this computer, in ~/.local/share/clipboard-emoji@johanan.in/. Clipboard contents are never sent over the network. Content that password managers mark as secret is never recorded. Unpinned items are cleared when the computer restarts, like on Windows.\n\nNetwork access: only the optional GIF tab uses the internet. It is off until you turn it on in preferences and add your own free KLIPY or GIPHY API key. Then it sends your GIF search words to that service and downloads the GIFs it shows.\n\n* Clipboard history: 25 items, pin, delete, clear all, auto-paste\n* Emoji with skin tones, kaomoji, symbols, most recently used\n* GIF search (KLIPY or GIPHY), pasted as a link or as an image\n* Search, keyboard navigation, opens at the text cursor",
+  "shell-version": [
+    "50",
+    "51"
+  ],
+  "url": "https://github.com/johanan-23/gnome-clipboard-history",
+  "settings-schema": "org.gnome.shell.extensions.clipboard-emoji"
+}

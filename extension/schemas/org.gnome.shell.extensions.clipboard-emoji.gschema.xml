@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.clipboard-emoji"
+          path="/org/gnome/shell/extensions/clipboard-emoji/">
+
+    <!-- Clipboard -->
+    <key name="history-enabled" type="b">
+      <default>true</default>
+      <summary>Clipboard history</summary>
+      <description>Save multiple items to the clipboard to use later.</description>
+    </key>
+    <key name="history-size" type="i">
+      <range min="5" max="200"/>
+      <default>25</default>
+      <summary>Number of unpinned items to keep</summary>
+    </key>
+    <key name="max-item-size" type="i">
+      <range min="1" max="64"/>
+      <default>4</default>
+      <summary>Largest item that is saved, in MB</summary>
+    </key>
+    <key name="keep-after-restart" type="b">
+      <default>false</default>
+      <summary>Keep unpinned items after a restart</summary>
+      <description>Windows clears unpinned items when the computer restarts. Turn this on to keep them.</description>
+    </key>
+    <key name="auto-paste" type="b">
+      <default>true</default>
+      <summary>Paste the chosen item into the focused app</summary>
+    </key>
+    <key name="ignore-secrets" type="b">
+      <default>true</default>
+      <summary>Ignore content that password managers mark as secret</summary>
+    </key>
+    <key name="clear-request" type="i">
+      <default>0</default>
+      <summary>Incremented by the preferences window to clear clipboard data</summary>
+    </key>
+
+    <!-- Emoji -->
+    <key name="skin-tone" type="i">
+      <range min="0" max="5"/>
+      <default>0</default>
+      <summary>Skin tone for people emoji (0 = default yellow)</summary>
+    </key>
+    <key name="keep-open-after-emoji" type="b">
+      <default>true</default>
+      <summary>Keep the panel open after inserting an emoji, kaomoji or symbol</summary>
+    </key>
+    <key name="recent-emoji" type="as">
+      <default>[]</default>
+    </key>
+    <key name="recent-kaomoji" type="as">
+      <default>[]</default>
+    </key>
+    <key name="recent-symbols" type="as">
+      <default>[]</default>
+    </key>
+
+    <!-- GIF -->
+    <key name="gif-enabled" type="b">
+      <default>false</default>
+      <summary>Search GIFs online</summary>
+      <description>The GIF tab sends search words to the chosen GIF service. Off until turned on.</description>
+    </key>
+    <key name="gif-provider" type="s">
+      <choices>
+        <choice value="klipy"/>
+        <choice value="giphy"/>
+      </choices>
+      <default>'klipy'</default>
+      <summary>GIF service</summary>
+    </key>
+    <key name="gif-api-key-klipy" type="s">
+      <default>''</default>
+      <summary>KLIPY API key</summary>
+    </key>
+    <key name="gif-api-key-giphy" type="s">
+      <default>''</default>
+      <summary>GIPHY API key</summary>
+    </key>
+    <key name="gif-content-filter" type="s">
+      <choices>
+        <choice value="off"/>
+        <choice value="low"/>
+        <choice value="medium"/>
+        <choice value="high"/>
+      </choices>
+      <default>'medium'</default>
+      <summary>How strictly GIF results are filtered</summary>
+    </key>
+    <key name="gif-paste-mode" type="s">
+      <choices>
+        <choice value="link"/>
+        <choice value="image"/>
+      </choices>
+      <default>'link'</default>
+      <summary>Paste a GIF as a link or as an image</summary>
+      <description>Chat apps show links as GIFs. Image pastes the GIF file itself, for apps that accept images.</description>
+    </key>
+
+    <!-- Shortcuts -->
+    <key name="clipboard-shortcut" type="as">
+      <default><![CDATA[['<Super>v']]]></default>
+      <summary>Open clipboard history</summary>
+    </key>
+    <key name="emoji-shortcut" type="as">
+      <default><![CDATA[['<Super>period', '<Super>semicolon']]]></default>
+      <summary>Open the emoji panel</summary>
+    </key>
+    <key name="free-conflicting-shortcuts" type="b">
+      <default>true</default>
+      <summary>Take Super+V away from the GNOME notification list while enabled</summary>
+    </key>
+    <key name="freed-shortcuts" type="as">
+      <default>[]</default>
+      <summary>Accelerators removed from toggle-message-tray, restored on disable</summary>
+    </key>
+
+    <!-- Appearance -->
+    <key name="show-indicator" type="b">
+      <default>false</default>
+      <summary>Show an icon in the top bar</summary>
+    </key>
+    <key name="position" type="s">
+      <choices>
+        <choice value="caret"/>
+        <choice value="pointer"/>
+        <choice value="center"/>
+      </choices>
+      <default>'caret'</default>
+      <summary>Where the panel opens</summary>
+    </key>
+  </schema>
+</schemalist>
