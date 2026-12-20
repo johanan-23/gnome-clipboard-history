@@ -103,8 +103,15 @@ describe('lifecycle', () => {
     });
 
     it(keepsRunningLocked ? 'keeps running on the lock screen' : 'is disabled on the lock screen and comes back',
-        async () => {
+        async t => {
             const {sh} = ctx;
+            // Shell builds its lock screen only when LoginManager.canLock():
+            // GDM on the system bus and systemd seats. CI containers have
+            // neither, so there is nothing to lock; say so instead of failing.
+            if (!await sh.run('return Boolean(T.Main.screenShield);')) {
+                t.skip('this GNOME Shell cannot lock (no GDM or systemd, as in CI containers)');
+                return;
+            }
             await sh.run('await T.lock();');
             const locked = await sh.run('return {locked: T.locked, active: T.active};');
             await sh.shot('locked');
