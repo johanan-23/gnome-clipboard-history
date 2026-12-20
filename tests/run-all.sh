@@ -12,14 +12,14 @@ run() {
     else
         TEST_TMP="$dir" "$ROOT/tests/run-gs50.sh" "$ROOT/tests/$tester" "$secs" >/dev/null 2>&1
     fi
-    local pass fail done errors
+    local pass fail finished errors
     pass=$(grep -c "TESTER: PASS" "$dir/shell.log")
     fail=$(grep -c "TESTER: FAIL" "$dir/shell.log")
-    done=$(grep -c "TESTER: DONE" "$dir/shell.log")
+    finished=$(grep -c "TESTER: DONE" "$dir/shell.log")
     errors=$(grep -c "JS ERROR" "$dir/shell.log")
-    printf 'GNOME %s %-13s pass=%-3s fail=%-2s finished=%s js-errors=%s\n' "$shell" "$tester" "$pass" "$fail" "$done" "$errors"
+    printf 'GNOME %s %-13s pass=%-3s fail=%-2s finished=%s js-errors=%s\n' "$shell" "$tester" "$pass" "$fail" "$finished" "$errors"
     grep "TESTER: FAIL" "$dir/shell.log" | sed 's/.*TESTER: /    /'
-    if [ "$fail" != 0 ] || [ "$done" = 0 ] || [ "$errors" != 0 ]; then status=1; fi
+    if [ "$fail" != 0 ] || [ "$finished" = 0 ] || [ "$errors" != 0 ]; then status=1; fi
 }
 for shell in 51 50; do
     run "$shell" tester 70

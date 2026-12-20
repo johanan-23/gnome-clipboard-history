@@ -1,0 +1,39 @@
+[
+  {
+    "name": "keybinding left on disable",
+    "file": "extension/extension.js",
+    "old": "        Main.wm.removeKeybinding('clipboard-shortcut');\n",
+    "new": "",
+    "tests": [
+      "lifecycle",
+      "panel"
+    ]
+  },
+  {
+    "name": "settings handlers left connected on disable",
+    "file": "extension/extension.js",
+    "old": "        this._settingsIds.forEach(id => this._settings.disconnect(id));\n",
+    "new": "",
+    "tests": [
+      "lifecycle"
+    ]
+  },
+  {
+    "name": "Super+V not given back to the notification list",
+    "file": "extension/extension.js",
+    "old": "        this._restoreShortcuts();\n",
+    "new": "",
+    "tests": [
+      "panel"
+    ]
+  },
+  {
+    "name": "turning history off keeps items",
+    "file": "extension/extension.js",
+    "old": "                if (!this._settings.get_boolean('history-enabled'))\n                    this._store.clearUnpinned();\n",
+    "new": "",
+    "tests": [
+      "panel"
+    ]
+  }
+]

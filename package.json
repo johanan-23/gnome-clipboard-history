@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "description": "Development checks for a GNOME Shell extension. Nothing here is shipped in the extension zip.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test tests/*.test.js",
+    "test:ui": "node --test --test-concurrency=1 --test-global-setup=tests/ui/setup.js tests/ui/*.test.js",
+    "preflight": "bash tools/preflight.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.15.0",
+    "globals": "^17.14.0"
+  }
+}

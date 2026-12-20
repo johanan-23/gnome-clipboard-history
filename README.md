@@ -80,6 +80,35 @@ tests/              headless GNOME Shell test runner and driver
 
 History is stored in `~/.local/share/clipboard-emoji@johanan.in/` (mode 0600/0700).
 
+## Preflight (the gate before merge, release and upload)
+
+The test kit from [gnome-extension-skill](https://github.com/johanan-23/gnome-extension-skill)
+runs every check in one command. CI runs the same script once per GNOME version in
+`shell-version` (50 on Fedora 44, 51 on Fedora 45).
+
+```bash
+npm install
+pip install shexli==0.2.1
+bash tools/preflight.sh            # ESLint, ShellCheck, schema, zip, EGO rules + shexli, CI matrix, UI tests
+bash tools/preflight.sh --no-ui    # without GNOME Shell installed
+```
+
+- `tools/pack.sh` builds `dist/clipboard-emoji@johanan.in.shell-extension.zip`, the
+  file to upload. The UI suite installs that zip, not the working tree.
+- `npm run test:ui` runs `tests/ui/*.test.js` in a throwaway headless GNOME Shell with
+  real keyboard and mouse input: lifecycle (clean disable, ten fast cycles, lock screen),
+  preferences (a row for every setting), and the panel (Super+V, Super+., Escape,
+  the top-bar icon, giving Super+V back). Screenshots land in `tests/ui/output/`.
+- `tools/headless-shell.sh start|shot|click|key|log|stop` drives that shell by hand.
+- `tools/mutation-check.py` plants the bugs in `tests/mutants.json` and checks that a
+  test catches each one (slow: one shell per bug).
+
+Upload, once preflight passes (asks for the password at the prompt):
+
+```bash
+gnome-extensions upload --user johanan --accept-tos dist/clipboard-emoji@johanan.in.shell-extension.zip
+```
+
 ## Build, install, test
 
 ```bash
